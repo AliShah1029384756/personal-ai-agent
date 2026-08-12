@@ -1,7 +1,8 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from langchain_core.tools import tool
-from langchain_community.tools import DuckDuckGoSearchRun
+from langchain_community.tools import DuckDuckGoSearchRun, WikipediaQueryRun
+from langchain_community.utilities import WikipediaAPIWrapper
 import ast
 import operator
 import math
@@ -17,6 +18,18 @@ def web_search(query: str) -> str:
         return result if result else "No results found."
     except Exception as e:
         return f"Search error: {str(e)}"
+
+# ---------- Wikipedia ----------
+wikipedia = WikipediaQueryRun(api_wrapper=WikipediaAPIWrapper(top_k_results=2, doc_content_chars_max=2000))
+
+@tool
+def wikipedia_search(query: str) -> str:
+    """Search Wikipedia for reliable background knowledge, definitions, history, and summaries of topics."""
+    try:
+        result = wikipedia.invoke(query)
+        return result if result else "No Wikipedia results found."
+    except Exception as e:
+        return f"Wikipedia error: {str(e)}"
 
 # ---------- Calculator ----------
 SAFE_OPERATORS = {
@@ -101,7 +114,6 @@ def run_python_code(code: str) -> str:
     Use this for testing small functions, calculations, or simple scripts.
     Do NOT use for long-running or dangerous code.
     """
-    # Very restricted safe environment
     allowed_builtins = {
         "print": print,
         "len": len,
@@ -126,7 +138,6 @@ def run_python_code(code: str) -> str:
 
     local_vars = {}
     try:
-        # Capture print output
         from io import StringIO
         import sys
 
@@ -138,14 +149,11 @@ def run_python_code(code: str) -> str:
         sys.stdout = old_stdout
         output = mystdout.getvalue()
 
-        # Also return any variables if useful
         result_parts = []
         if output.strip():
             result_parts.append(f"Output:\n{output.strip()}")
 
-        # Show last expression result if any
         if local_vars:
-            # Filter out internal stuff
             clean = {k: v for k, v in local_vars.items() if not k.startswith("_")}
             if clean:
                 result_parts.append(f"Variables: {clean}")
@@ -155,4 +163,4 @@ def run_python_code(code: str) -> str:
         return f"Execution error: {type(e).__name__}: {str(e)}"
 
 # Collect all tools
-TOOLS = [web_search, calculator, get_current_time, run_python_code]
+TOOLS = [web_search, wikipedia_search, calculator, get_current_time, run_python_code]

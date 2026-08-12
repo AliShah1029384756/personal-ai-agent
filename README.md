@@ -11,6 +11,7 @@ Perfect for portfolio / resume. 100% free tier friendly.
 ## Features
 
 - **Web Search** (DuckDuckGo – completely free, no API key)
+- **Wikipedia Search** (reliable knowledge & summaries)
 - **Calculator** (safe math evaluation)
 - **Current Time & Date** (timezone aware, default Pakistan)
 - **Python Code Executor** (restricted safe execution)
@@ -46,15 +47,16 @@ User Message
  Tool Call   Direct Answer
     │
     ▼
-┌──────────────┐
-│  Tools Layer │
-│ • web_search │
-│ • calculator │
-│ • get_time   │
-│ • run_code   │
-└──────┬───────┘
-       │
-       ▼
+┌──────────────────┐
+│   Tools Layer    │
+│ • web_search     │
+│ • wikipedia      │
+│ • calculator     │
+│ • get_time       │
+│ • run_code       │
+└────────┬─────────┘
+         │
+         ▼
   Tool Result → back to LLM → Final Answer
 ```
 
@@ -124,6 +126,9 @@ Agent: 2026-08-12 12:40:00 PKT ...
 You: Search for latest news about LangGraph
 Agent: [uses web_search and summarizes]
 
+You: Tell me about the history of Pakistan from Wikipedia
+Agent: [uses wikipedia_search]
+
 You: Write a python function that reverses a string and test it with "hello"
 Agent: [writes code + executes it safely]
 ```
@@ -158,14 +163,14 @@ The agent automatically decides **when** to use tools and **which** tool to use.
 ## Free Limits & Notes
 
 - Groq free tier is very generous for personal / portfolio use
-- DuckDuckGo search requires no API key
+- DuckDuckGo + Wikipedia require no API keys
 - Everything except the LLM calls runs locally
 - Never commit your real `.env` file (it is already in `.gitignore`)
 
 ## Future Improvements
 
 - Persistent memory (SQLite)
-- More tools (Wikipedia, basic file ops, weather)
+- More tools (basic file ops, weather)
 - Streaming responses
 - Optional simple web UI (Streamlit / Gradio – still free)
 - Better logging & error handling
