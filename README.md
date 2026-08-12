@@ -4,25 +4,61 @@ A clean, free, multi-tool AI agent built with **LangGraph** + **Groq**.
 
 Perfect for portfolio / resume. 100% free tier friendly.
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-Agent-purple)](https://langchain-ai.github.io/langgraph/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 ## Features
 
-- **Web Search** (DuckDuckGo – free)
-- **Calculator** (math expressions)
-- **Current Time & Date**
-- **Python Code Executor** (safe local execution)
-- **Simple Conversation Memory**
+- **Web Search** (DuckDuckGo – completely free, no API key)
+- **Calculator** (safe math evaluation)
+- **Current Time & Date** (timezone aware, default Pakistan)
+- **Python Code Executor** (restricted safe execution)
+- **Conversation Memory** (session-level via LangGraph checkpointer)
 - Clean CLI interface with rich formatting
-- Groq free tier (blazing fast)
+- Groq free tier (extremely fast inference)
 
 ## Tech Stack
 
-| Component       | Choice                  |
-|-----------------|-------------------------|
-| Framework       | LangGraph               |
-| LLM             | Groq (Llama 3.3 / etc)  |
-| Tools           | LangChain tools         |
-| Interface       | CLI (Rich)              |
-| Cost            | **$0**                  |
+| Component       | Choice                          |
+|-----------------|---------------------------------|
+| Framework       | LangGraph (ReAct agent)         |
+| LLM             | Groq (Llama 3.3 70B versatile)  |
+| Tools           | LangChain custom tools          |
+| Interface       | CLI (Rich library)              |
+| Memory          | LangGraph MemorySaver           |
+| Cost            | **$0** (free tiers only)        |
+
+## Architecture (Simple View)
+
+```text
+User Message
+     │
+     ▼
+┌─────────────────────┐
+│   LangGraph Agent   │  ← ReAct loop (Reason + Act)
+│  (create_react_agent)│
+└─────────┬───────────┘
+          │
+    ┌─────┴─────┐
+    │           │
+    ▼           ▼
+ Tool Call   Direct Answer
+    │
+    ▼
+┌──────────────┐
+│  Tools Layer │
+│ • web_search │
+│ • calculator │
+│ • get_time   │
+│ • run_code   │
+└──────┬───────┘
+       │
+       ▼
+  Tool Result → back to LLM → Final Answer
+```
+
+This follows the classic **ReAct** pattern used in modern AI agents.
 
 ## Quick Start
 
@@ -39,7 +75,7 @@ cd personal-ai-agent
 python -m venv venv
 
 # Windows
-venv\\Scripts\\activate
+venv\Scripts\activate
 
 # macOS / Linux
 source venv/bin/activate
@@ -54,7 +90,7 @@ pip install -r requirements.txt
 ### 4. Get free Groq API Key
 
 1. Go to [https://console.groq.com](https://console.groq.com)
-2. Sign up / Login (no credit card needed)
+2. Sign up / Login (no credit card needed for free tier)
 3. Create an API Key
 4. Copy the key
 
@@ -67,7 +103,7 @@ cp .env.example .env
 Open `.env` and paste your key:
 
 ```
-GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxx
+GROQ_API_KEY=gsk_your_key_here
 ```
 
 ### 6. Run the agent
@@ -83,61 +119,63 @@ You: What is 25 * 48 + 17?
 Agent: 1217
 
 You: What is the current time in Pakistan?
-Agent: ...
+Agent: 2026-08-12 12:40:00 PKT ...
 
 You: Search for latest news about LangGraph
-Agent: [searches and summarizes]
+Agent: [uses web_search and summarizes]
 
-You: Write a python function that reverses a string and test it
-Agent: [writes + executes code]
+You: Write a python function that reverses a string and test it with "hello"
+Agent: [writes code + executes it safely]
 ```
 
 ## Project Structure
 
-```
+```text
 personal-ai-agent/
-├── main.py              # CLI entry point
+├── main.py              # CLI entry point (Rich UI)
 ├── agent/
 │   ├── __init__.py
-│   ├── graph.py         # LangGraph agent setup
-│   ├── tools.py         # All tools
+│   ├── graph.py         # LangGraph agent + memory setup
+│   ├── tools.py         # All tools definitions
 │   └── prompts.py       # System prompt
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
-## How it works (simple)
+## How it works
 
-1. User message comes in
-2. LangGraph ReAct agent decides whether to use a tool or answer directly
-3. Tools are executed (search / calculate / run code...)
-4. Results go back to the LLM
-5. Final answer is returned
+1. User sends a message
+2. LangGraph ReAct agent reasons about the query
+3. If a tool is needed → tool is called
+4. Tool result is fed back to the LLM
+5. Final answer is generated and shown
 
-This is the classic **ReAct** pattern (Reason + Act) used in modern AI agents.
+The agent automatically decides **when** to use tools and **which** tool to use.
 
-## Free Limits
+## Free Limits & Notes
 
 - Groq free tier is very generous for personal / portfolio use
-- DuckDuckGo search has no key required
-- Everything runs locally except the LLM calls
+- DuckDuckGo search requires no API key
+- Everything except the LLM calls runs locally
+- Never commit your real `.env` file (it is already in `.gitignore`)
 
-## Future Improvements (Phase 2+)
+## Future Improvements
 
-- Persistent memory (SQLite / file)
-- More tools (GitHub, weather, Wikipedia)
+- Persistent memory (SQLite)
+- More tools (Wikipedia, basic file ops, weather)
 - Streaming responses
-- Simple web UI (Gradio / Streamlit – still free)
-- Better error handling & logging
+- Optional simple web UI (Streamlit / Gradio – still free)
+- Better logging & error handling
 
 ## Author
 
 **Syed Muhammad Ali Naqvi**  
-FAST University CS Student  
+FAST University CS Student (Batch 2022)  
 GitHub: [AliShah1029384756](https://github.com/AliShah1029384756)
 
 ---
 
-Built with ❤️ for learning and portfolio.
+Built for learning and portfolio. 100% free stack.
