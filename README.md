@@ -178,7 +178,7 @@ The agent automatically decides **when** to use tools and **which** tool to use.
 ## Author
 
 **Syed Muhammad Ali Naqvi**  
-FAST University CS Student (Batch 2022)  
+FAST-NUCES BSCS Graduate (2022–2026)  
 GitHub: [AliShah1029384756](https://github.com/AliShah1029384756)
 
 ---
