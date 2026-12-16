@@ -1,5 +1,8 @@
 # Personal AI Agent
 
+> **Browser preview:** [Offline agent-workflow preview](https://alishah1029384756.github.io/AliShah1029384756/demos/#agents) — standalone sample-data preview; not connected to the original backend.
+
+
 A clean, free, multi-tool AI agent built with **LangGraph** + **Groq**.
 
 Perfect for portfolio / resume. 100% free tier friendly.
