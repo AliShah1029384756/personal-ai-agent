@@ -194,3 +194,10 @@ Built for learning and portfolio. 100% free stack.
 - **Case study:** https://alishah1029384756.github.io/AliShah1029384756/projects/personal-ai-agent.html
 - **Portfolio projects page:** https://alishah1029384756.github.io/AliShah1029384756/projects.html
 - **All project demos:** https://alishah1029384756.github.io/AliShah1029384756/demos/
+
+## Portfolio Links
+
+- **Interactive demo:** https://alishah1029384756.github.io/AliShah1029384756/demos/personal-ai-agent/ — standalone browser preview; see its page for scope and simulation disclosures.
+- **Case study:** https://alishah1029384756.github.io/AliShah1029384756/projects/personal-ai-agent.html
+- **Portfolio projects page:** https://alishah1029384756.github.io/AliShah1029384756/projects.html
+- **All project demos:** https://alishah1029384756.github.io/AliShah1029384756/demos/
