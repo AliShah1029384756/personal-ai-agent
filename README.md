@@ -3,9 +3,9 @@
 > **Browser preview:** [Offline agent-workflow preview](https://alishah1029384756.github.io/AliShah1029384756/demos/personal-ai-agent/) — standalone sample-data preview; not connected to the original backend.
 
 
-A clean, free, multi-tool AI agent built with **LangGraph** + **Groq**.
+A multi-tool AI-agent prototype built with **LangGraph** + **Groq**, designed to use locally run tools alongside a hosted LLM.
 
-Perfect for portfolio / resume. 100% free tier friendly.
+Provider free-tier availability and limits can change; external LLM calls require a valid Groq API key.
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
 [![LangGraph](https://img.shields.io/badge/LangGraph-Agent-purple)](https://langchain-ai.github.io/langgraph/)
@@ -15,9 +15,9 @@ Perfect for portfolio / resume. 100% free tier friendly.
 
 - **Web Search** (DuckDuckGo – completely free, no API key)
 - **Wikipedia Search** (reliable knowledge & summaries)
-- **Calculator** (safe math evaluation)
+- **Calculator** (AST-based arithmetic evaluation; input/resource limits have not been fully hardened)
 - **Current Time & Date** (timezone aware, default Pakistan)
-- **Python Code Executor** (restricted safe execution)
+- **Experimental Python snippet execution** (restricted builtins, but **not a secure sandbox**; never run untrusted code)
 - **Conversation Memory** (session-level via LangGraph checkpointer)
 - Clean CLI interface with rich formatting
 - Groq free tier (extremely fast inference)
@@ -31,7 +31,7 @@ Perfect for portfolio / resume. 100% free tier friendly.
 | Tools           | LangChain custom tools          |
 | Interface       | CLI (Rich library)              |
 | Memory          | LangGraph MemorySaver           |
-| Cost            | **$0** (free tiers only)        |
+| Cost            | Free-tier oriented; provider quotas and availability apply |
 
 ## Architecture (Simple View)
 
@@ -165,9 +165,9 @@ The agent automatically decides **when** to use tools and **which** tool to use.
 
 ## Free Limits & Notes
 
-- Groq free tier is very generous for personal / portfolio use
+- Groq may offer free-tier access subject to current provider quotas, eligibility and availability
 - DuckDuckGo + Wikipedia require no API keys
-- Everything except the LLM calls runs locally
+- The CLI and local tools run locally; search tools require network access and LLM calls use Groq
 - Never commit your real `.env` file (it is already in `.gitignore`)
 
 ## Future Improvements
@@ -186,7 +186,7 @@ GitHub: [AliShah1029384756](https://github.com/AliShah1029384756)
 
 ---
 
-Built for learning and portfolio. 100% free stack.
+Built for learning and portfolio; external services remain subject to their own terms and limits.
 
 ## Portfolio Links
 
